@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitZone Gym</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#111;
+color:white;
+overflow-x:hidden;
+}
+
+/* Navbar */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#ff4d00;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:30px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+nav a:hover{
+color:#ff4d00;
+}
+
+.menu{
+display:none;
+font-size:30px;
+cursor:pointer;
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+background:url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1600&q=80") center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.6);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:70px;
+margin-bottom:20px;
+}
+
+.hero span{
+color:#ff4d00;
+}
+
+.hero p{
+font-size:22px;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 40px;
+background:#ff4d00;
+color:white;
+text-decoration:none;
+border-radius:40px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:#ff7000;
+}
+
+/* Section */
+
+section{
+padding:90px 8%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+color:#ff4d00;
+}
+
+/* Features */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#1b1b1b;
+padding:30px;
+border-radius:15px;
+transition:.4s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+background:#222;
+}
+
+.card h3{
+margin:20px 0;
+}
+
+/* Plans */
+
+.plans{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.plan{
+background:#1d1d1d;
+padding:40px;
+border-radius:20px;
+text-align:center;
+transition:.4s;
+}
+
+.plan:hover{
+transform:scale(1.05);
+}
+
+.price{
+font-size:50px;
+color:#ff4d00;
+margin:20px;
+}
+
+.plan ul{
+list-style:none;
+margin:20px 0;
+}
+
+.plan li{
+padding:10px;
+}
+
+/* Trainers */
+
+.trainers{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.trainer{
+background:#222;
+border-radius:20px;
+overflow:hidden;
+text-align:center;
+}
+
+.trainer img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.trainer h3{
+padding:15px;
+}
+
+/* BMI */
+
+.bmi{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+input{
+width:100%;
+padding:15px;
+margin:15px 0;
+border:none;
+border-radius:8px;
+font-size:16px;
+}
+
+button{
+padding:15px 40px;
+border:none;
+background:#ff4d00;
+color:white;
+font-size:18px;
+cursor:pointer;
+border-radius:40px;
+}
+
+.result{
+font-size:24px;
+margin-top:20px;
+}
+
+/* Contact */
+
+.contact{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+textarea{
+width:100%;
+height:180px;
+padding:15px;
+border:none;
+border-radius:10px;
+margin-top:15px;
+}
+
+footer{
+padding:30px;
+text-align:center;
+background:black;
+}
+
+/* Animation */
+
+.hidden{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+nav ul{
+position:absolute;
+top:80px;
+left:0;
+width:100%;
+background:black;
+display:none;
+flex-direction:column;
+padding:20px;
+}
+
+nav ul.active{
+display:flex;
+}
+
+.menu{
+display:block;
+}
+
+.bmi,
+.contact{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">FITZONE</div>
+
+<nav>
+
+<div class="menu">☰</div>
+
+<ul>
+
+<li><a href="#home">Home</a></li>
+
+<li><a href="#features">Features</a></li>
+
+<li><a href="#plans">Plans</a></li>
+
+<li><a href="#trainers">Trainers</a></li>
+
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>Train <span>Hard</span><br>Stay Strong</h1>
+
+<p>Transform Your Body. Transform Your Life.</p>
+
+<a href="#plans" class="btn">Join Now</a>
+
+</div>
+
+</section>
+
+<section id="features" class="hidden">
+
+<h2 class="title">Why Choose Us?</h2>
+
+<div class="cards">
+
+<div class="card">
+<h2>🏋️</h2>
+<h3>Modern Equipment</h3>
+<p>Premium machines for strength and cardio training.</p>
+</div>
+
+<div class="card">
+<h2>💪</h2>
+<h3>Professional Trainers</h3>
+<p>Certified experts helping you achieve your goals.</p>
+</div>
+
+<div class="card">
+<h2>🥗</h2>
+<h3>Nutrition Plans</h3>
+<p>Customized diet plans to maximize results.</p>
+</div>
+
+<div class="card">
+<h2>🔥</h2>
+<h3>HIIT Classes</h3>
+<p>High-intensity group workouts every day.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="plans" class="hidden">
+
+<h2 class="title">Membership Plans</h2>
+
+<div class="plans">
+
+<div class="plan">
+
+<h2>Basic</h2>
+
+<div class="price">$19</div>
+
+<ul>
+
+<li>Gym Access</li>
+<li>Locker</li>
+<li>1 Trainer Session</li>
+
+</ul>
+
+<a href="#" class="btn">Choose</a>
+
+</div>
+
+<div class="plan">
+
+<h2>Premium</h2>
+
+<div class="price">$39</div>
+
+<ul>
+
+<li>Unlimited Access</li>
+<li>Diet Plan</li>
+<li>Personal Trainer</li>
+
+</ul>
+
+<a href="#" class="btn">Choose</a>
+
+</div>
+
+<div class="plan">
+
+<h2>Elite</h2>
+
+<div class="price">$59</div>
+
+<ul>
+
+<li>Everything Included</li>
+<li>Massage</li>
+<li>VIP Support</li>
+
+</ul>
+
+<a href="#" class="btn">Choose</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="trainers" class="hidden">
+
+<h2 class="title">Meet Our Trainers</h2>
+
+<div class="trainers">
+
+<div class="trainer">
+
+<img src="https://images.unsplash.com/photo-1567013127542-490d757e6349?auto=format&fit=crop&w=600&q=80">
+
+<h3>Michael</h3>
+
+<p>Strength Coach</p>
+
+</div>
+
+<div class="trainer">
+
+<img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=600&q=80">
+
+<h3>Emma</h3>
+
+<p>Yoga Trainer</p>
+
+</div>
+
+<div class="trainer">
+
+<img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=80">
+
+<h3>David</h3>
+
+<p>Fitness Coach</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="hidden">
+
+<h2 class="title">BMI Calculator</h2>
+
+<div class="bmi">
+
+<div>
+
+<input id="height" placeholder="Height (cm)">
+
+<input id="weight" placeholder="Weight (kg)">
+
+<button onclick="bmi()">Calculate</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<div>
+
+<h2>Know Your BMI</h2>
+
+<p>
+
+BMI helps estimate whether your weight is healthy based on your height.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="hidden">
+
+<h2 class="title">Contact Us</h2>
+
+<div class="contact">
+
+<div>
+
+<input placeholder="Your Name">
+
+<input placeholder="Email">
+
+<textarea placeholder="Message"></textarea>
+
+<button>Send Message</button>
+
+</div>
+
+<div>
+
+<h2>Visit Our Gym</h2>
+
+<br>
+
+<p>📍 123 Fitness Street</p>
+
+<br>
+
+<p>📞 +91 9876543210</p>
+
+<br>
+
+<p>✉ info@fitzone.com</p>
+
+<br>
+
+<p>Open Daily: 5AM - 11PM</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>© 2026 FitZone Gym | Designed with HTML CSS JS</h3>
+
+</footer>
+
+<script>
+
+// Mobile Menu
+
+const menu=document.querySelector(".menu");
+const nav=document.querySelector("nav ul");
+
+menu.onclick=()=>{
+nav.classList.toggle("active");
+}
+
+// BMI
+
+function bmi(){
+
+let h=document.getElementById("height").value/100;
+let w=document.getElementById("weight").value;
+
+let b=w/(h*h);
+
+let text="";
+
+if(b<18.5)
+text="Underweight";
+
+else if(b<25)
+text="Normal Weight";
+
+else if(b<30)
+text="Overweight";
+
+else
+text="Obese";
+
+document.getElementById("result").innerHTML=
+"Your BMI : "+b.toFixed(1)+"<br>"+text;
+
+}
+
+// Animation
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
